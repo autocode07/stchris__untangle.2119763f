@@ -178,8 +178,6 @@ def parse(filename, **parser_features):
     if (filename is None or (is_string(filename) and filename.strip()) == ''):
         raise ValueError('parse() takes a filename, URL or XML string')
     parser = make_parser()
-    for feature, value in parser_features.items():
-        parser.setFeature(getattr(handler, feature), value)
     sax_handler = Handler()
     parser.setContentHandler(sax_handler)
     if is_string(filename) and (os.path.exists(filename) or is_url(filename)):
