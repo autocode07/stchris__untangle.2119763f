@@ -73,20 +73,6 @@ class Element(object):
     def __getitem__(self, key):
         return self.get_attribute(key)
 
-    def __getattr__(self, key):
-        matching_children = [x for x in self.children if x._name == key]
-        if matching_children:
-            if len(matching_children) == 1:
-                self.__dict__[key] = matching_children[0]
-                return matching_children[0]
-            else:
-                self.__dict__[key] = matching_children
-                return matching_children
-        else:
-            raise AttributeError(
-                "'%s' has no attribute '%s'" % (self._name, key)
-            )
-
     def __hasattribute__(self, name):
         if name in self.__dict__:
             return True
