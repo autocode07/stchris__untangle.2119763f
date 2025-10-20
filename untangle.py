@@ -71,7 +71,15 @@ class Element(object):
             return self.children
 
     def __getitem__(self, key):
-        return self.get_attribute(key)
+        """TODO: Implement this function"""
+        matching_children = [x for x in self.children if x._name == key]
+        if matching_children:
+            if len(matching_children) == 1:
+                return matching_children[0]
+            else:
+                return matching_children
+        else:
+            raise KeyError("'%s' has no child element '%s'" % (self._name, key))
 
     def __getattr__(self, key):
         matching_children = [x for x in self.children if x._name == key]
