@@ -27,6 +27,7 @@ try:
         return isinstance(x, StringTypes)
 except ImportError:
     def is_string(x):
+        """TODO: Implement this function"""
         return isinstance(x, str)
 
 __version__ = '1.1.1'
