@@ -32,7 +32,7 @@ except ImportError:
 __version__ = '1.1.1'
 
 
-class Element(object):
+class Element():
     """
     Representation of an XML element.
     """
