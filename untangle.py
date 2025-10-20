@@ -111,7 +111,8 @@ class Element(object):
         return self.is_root or self._name is not None
 
     def __eq__(self, val):
-        return self.cdata == val
+        """TODO: Implement this function"""
+        pass
 
     def __dir__(self):
         children_names = [x._name for x in self.children]
