@@ -108,7 +108,8 @@ class Element(object):
         )
 
     def __nonzero__(self):
-        return self.is_root or self._name is not None
+        """TODO: Implement this function"""
+        pass
 
     def __eq__(self, val):
         return self.cdata == val
