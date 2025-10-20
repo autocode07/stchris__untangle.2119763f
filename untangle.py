@@ -65,10 +65,10 @@ class Element(object):
         """
         Find a child element by name
         """
-        if name:
-            return [e for e in self.children if e._name == name]
-        else:
+        if name is None:
             return self.children
+        else:
+            return [child for child in self.children if child._name == name]
 
     def __getitem__(self, key):
         return self.get_attribute(key)
