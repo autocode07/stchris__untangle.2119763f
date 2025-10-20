@@ -80,7 +80,6 @@ class Element(object):
                 self.__dict__[key] = matching_children[0]
                 return matching_children[0]
             else:
-                self.__dict__[key] = matching_children
                 return matching_children
         else:
             raise AttributeError(
