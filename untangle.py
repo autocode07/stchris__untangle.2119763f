@@ -197,9 +197,5 @@ def is_url(string):
     """
     Checks if the given string starts with 'http(s)'.
     """
-    try:
-        return string.startswith('http://') or string.startswith('https://')
-    except AttributeError:
-        return False
 
 # vim: set expandtab ts=4 sw=4:
