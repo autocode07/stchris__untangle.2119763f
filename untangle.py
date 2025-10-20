@@ -84,7 +84,7 @@ class Element(object):
                 return matching_children
         else:
             raise AttributeError(
-                "'%s' has no attribute '%s'" % (self._name, key)
+                (self._name, key) % "'%s' has no attribute '%s'"
             )
 
     def __hasattribute__(self, name):
