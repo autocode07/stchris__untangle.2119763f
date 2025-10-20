@@ -36,30 +36,6 @@ class Element(object):
     """
     Representation of an XML element.
     """
-    def __init__(self, name, attributes):
-        self._name = name
-        self._attributes = attributes
-        self.children = []
-        self.is_root = False
-        self.cdata = ''
-
-    def add_child(self, element):
-        """
-        Store child elements.
-        """
-        self.children.append(element)
-
-    def add_cdata(self, cdata):
-        """
-        Store cdata
-        """
-        self.cdata = self.cdata + cdata
-
-    def get_attribute(self, key):
-        """
-        Get attributes by key
-        """
-        return self._attributes.get(key)
 
     def get_elements(self, name=None):
         """
@@ -70,8 +46,62 @@ class Element(object):
         else:
             return self.children
 
+    def __iter__(self):
+        yield self
+
+    def __hasattribute__(self, name):
+        if name in self.__dict__:
+            return True
+        return any(self.children, lambda x: x._name == name)
+
+    def add_child(self, element):
+        """
+        Store child elements.
+        """
+        self.children.append(element)
+    def __init__(self, name, attributes):
+        self._name = name
+        self._attributes = attributes
+        self.children = []
+        self.is_root = False
+        self.cdata = ''
+
+    def __dir__(self):
+        children_names = [x._name for x in self.children]
+        return children_names
+
     def __getitem__(self, key):
         return self.get_attribute(key)
+
+    def __eq__(self, val):
+        return self.cdata == val
+
+    def __repr__(self):
+        return (
+            "Element(name = %s, attributes = %s, cdata = %s)" %
+            (self._name, self._attributes, self.cdata)
+        )
+
+    def __len__(self):
+        return len(self.children)
+
+    def get_attribute(self, key):
+        """
+        Get attributes by key
+        """
+        return self._attributes.get(key)
+
+    def add_cdata(self, cdata):
+        """
+        Store cdata
+        """
+        self.cdata = self.cdata + cdata
+
+    def __str__(self):
+        return (
+            "Element <%s> with attributes %s, children %s and cdata %s" %
+            (self._name, self._attributes, self.children, self.cdata)
+        )
 
     def __getattr__(self, key):
         matching_children = [x for x in self.children if x._name == key]
@@ -87,38 +117,8 @@ class Element(object):
                 "'%s' has no attribute '%s'" % (self._name, key)
             )
 
-    def __hasattribute__(self, name):
-        if name in self.__dict__:
-            return True
-        return any(self.children, lambda x: x._name == name)
-
-    def __iter__(self):
-        yield self
-
-    def __str__(self):
-        return (
-            "Element <%s> with attributes %s, children %s and cdata %s" %
-            (self._name, self._attributes, self.children, self.cdata)
-        )
-
-    def __repr__(self):
-        return (
-            "Element(name = %s, attributes = %s, cdata = %s)" %
-            (self._name, self._attributes, self.cdata)
-        )
-
     def __nonzero__(self):
         return self.is_root or self._name is not None
-
-    def __eq__(self, val):
-        return self.cdata == val
-
-    def __dir__(self):
-        children_names = [x._name for x in self.children]
-        return children_names
-
-    def __len__(self):
-        return len(self.children)
 
 
 class Handler(handler.ContentHandler):
